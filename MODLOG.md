@@ -1,5 +1,28 @@
 # GorillaFlux mod log
 
+## 2026-11-28: two logged game faults investigated, no patch needed
+
+Both warnings from the 2026-11-28 Player.log were traced against 1.1.152; neither has a visible effect, so no patch
+was added.
+
+- `builder texture Hoverboard_MonkeBlocksTX unexpected size 128 128` and `SnapPiece_HB_Board failed to add
+  builder material` (x2 each): `BuilderRenderer.AddMaterial` only accepts 256x256 `_BaseMap` textures, because
+  Monke Blocks pieces are drawn from one shared `Texture2DArray`. The hoverboard texture is 128x128, so the
+  `SnapPieceFallback_BoardR` and `SnapPiece_BoardReplicator` meshes are not registered. `AddPiece` skips
+  unregistered textures before it reaches `meshRenderer.enabled = false`, so those pieces keep drawing through
+  their own `MeshRenderer`: unbatched, not missing. A client-side resize would change the shared array for one
+  texture with no visible gain.
+- `Failed to decompress N x N texture with format "RGBA Compressed ASTC6X6 UNorm"` (256 down to 1, twice): logged
+  during the first scene load, before the `[SteamVR]` missing-script warning and `UnloadTime`. No serialized
+  Texture2D, Texture2DArray or cubemap header with an ASTC format was found in `Gorilla Tag_Data` (loose files and
+  built-in resources), the 12 Addressables bundles, the two shipped and three downloaded LCK cosmetic bundles,
+  or any mod folder; the scan reader was validated by finding 149 BC7 256x256 textures. No managed game code
+  creates ASTC textures. A throwaway runtime probe (not committed, removed after use) found no ASTC texture and no
+  256x256 nine-mip uncompressed texture alive at 15 s or 30 s. Inferred: the two textures are unloaded with the
+  load's unused assets and never render. Their owner remains unidentified.
+- The other recurring lines are server title data (`**NOT A DATE**`, `Schedule data has no hourly entries`, the
+  StoreUpdater key) or harmless engine warnings; none is fixable client-side.
+
 ## 2026-11-28: launch measurements, SteamVR pre-init, measured profile step-down
 
 Measured on this PC (RTX 4060 Ti, no headset connected, Meta OVRServer running, ReShade 6.8 with four add-ons,
