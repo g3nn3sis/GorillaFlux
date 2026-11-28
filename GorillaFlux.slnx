@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="GorillaFlux/GorillaFlux.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/GorillaFlux/GorillaFlux.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GorillaFlux.Checks/GorillaFlux.Checks.csproj" />
+  </Folder>
 </Solution>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/GorillaFlux/Core/Numbers.cs" Link="Linked/Numbers.cs" />
+    <Compile Include="../../src/GorillaFlux/Core/OwnedSetting.cs" Link="Linked/OwnedSetting.cs" />
+    <Compile Include="../../src/GorillaFlux/Features/Rendering/HardwareProfile.cs" Link="Linked/HardwareProfile.cs" />
+    <Compile Include="../../src/GorillaFlux/Features/Rendering/AdaptiveResolutionController.cs" Link="Linked/AdaptiveResolutionController.cs" />
+  </ItemGroup>
+</Project>

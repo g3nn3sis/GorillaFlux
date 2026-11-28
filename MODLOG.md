@@ -1,5 +1,20 @@
 # GorillaFlux mod log
 
+## 2026-11-28: feature-module rewrite, game 1.1.152, version 0.8.0
+
+Steam updated the game to 1.1.152 (build 23404, build date 2026-11-26, Unity 6000.2.9f1). The 0.7.0 sources built unchanged, but the installed-API check failed: `LckWallCameraSpawner.CreatePrewarmCamera` no longer calls `Camera.stereoTargetEye`; it now sets `UniversalAdditionalCameraData.allowXRRendering = false` instead. The game fixed the warning itself, so the LCK prewarm-camera fix was deleted (its transpiler would have thrown and logged an error on every launch). The `Game Fixes.GuardLckPrewarmCamera` key is now unused. `NetworkSystemFusion` no longer exists; join timing targets `NetworkSystemPUN` only.
+
+The code was restructured without intended behaviour changes:
+- `src/GorillaFlux` and `tests/GorillaFlux.Checks` replace the root project folders. Build output and `.vs` are no longer tracked; a `.gitignore` was added.
+- Each behaviour is a `Feature` with its own folder, config, patches and restore logic, registered in `Features/FeatureCatalog.cs`. `FeatureHost` runs them and disables only the failing feature on an exception (previously only rendering had this isolation).
+- The global `PluginRuntime.Current` locator is gone. Patches reach their feature through a per-feature `Active` field and no-op when it is null; cross-feature values go through `RuntimeState`.
+- Prop Hunt prefetch now reads `CosmeticSO.info.wardrobeParts[0].prefabAssetRef` with typed access instead of reflection, so a rename fails the build.
+- New toggle `Storage.DirectModioFreeSpaceProbe` (default true) for the previously always-on mod.io probe.
+- All existing config sections, keys, defaults and log messages are unchanged.
+- `AGENTS.md` and `CLAUDE.md` describe the architecture and how to add, modify and delete features.
+
+Verification: Release build with warnings as errors passed; 47 controller/profile/ownership checks and 30 installed-assembly API/IL checks passed (5 new checks for string-named targets; the LCK check was removed). No game launch, headset run or installation was performed.
+
 ## 2026-10-17: game 1.1.148, desktop view and Low-profile additions, version 0.7.0
 
 Steam updated the game to 1.1.148, build 23404, build date 2026-10-16, still on Unity 6000.2.9f1. BepInEx was reinstalled as 5.4.23.5. GorillaFlux was not present in `BepInEx/plugins`; only `GenneCaster.dll` was installed, and no GorillaFlux config file existed. The reinstalled BepInEx files carry Zone.Identifier streams, so Windows PowerShell 5.1 `Add-Type` refused `Mono.Cecil.dll`. The check script now loads it from bytes. The game folder was not modified to work around this.

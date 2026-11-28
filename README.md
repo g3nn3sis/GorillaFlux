@@ -1,92 +1,79 @@
 # GorillaFlux
 
-GorillaFlux is a BepInEx 5 plugin for the installed Gorilla Tag Unity Mono build. It controls local rendering quality, load scheduling, cosmetic lookups, a mod.io startup disk probe, and narrow game lifecycle repairs. It does not change authentication, matchmaking results, room state, network messages, or locomotion physics.
+A BepInEx 5 plugin for the PC (Steam, Unity 6 Mono) build of Gorilla Tag that makes the game cheaper to run on
+weak hardware and easier to diagnose. It is purely client-side: it does not change movement, physics timing,
+room state, network messages, matchmaking, authentication or anti-cheat handling.
 
-## Layout
+Built and checked against Gorilla Tag 1.1.152 (build 23404, 2026-11-26), Unity 6000.2.9f1, BepInEx 5.4.23.
 
-- `GorillaFlux/Core`: plugin lifetime and explicit Harmony patch registration.
-- `GorillaFlux/Configuration`: BepInEx settings.
-- `GorillaFlux/Loading`: scene load scheduling, cosmetic lookup cache, and Prop Hunt fallback prefetch.
-- `GorillaFlux/Networking`: room join stage timings.
-- `GorillaFlux/Performance`: frame reports, XR telemetry, adaptive visual quality, desktop view quality, and incremental GC budget.
-- `GorillaFlux/Diagnostics`: startup trace, camera census, and optional detailed timing hooks.
-- `GorillaFlux/Gameplay`: narrow repairs for confirmed game lifecycle faults.
-- `GorillaFlux/Storage`: guarded mod.io free-space lookup patch.
-- `Checks`: isolated checks for hardware selection, resolution control, and reversible setting ownership.
+## Features
 
-## Version 0.7.0: desktop view and Low-profile additions
+Settings live in `BepInEx/config/com.gorillaflux.performance.cfg`. Most features can be turned off there; the
+names below are `Section.Key`.
 
-Built and checked against Gorilla Tag 1.1.148 (build 23404, build date 2026-10-16) on the same Unity 6000.2.9f1 runtime. The installed-assembly check now covers 26 API/IL shapes.
+| Feature | What it does | Toggle |
+| --- | --- | --- |
+| Rendering | Picks a hardware profile and lowers URP/quality settings for weak GPUs; adapts render scale to frame timing. See below. | `Performance.AdaptiveVisualQuality` (adaptive part), `Rendering.HardwareProfile` |
+| Load scheduling | Raises scene-load queue priority and sets Unity's loading thread priority while loads are pending. | — |
+| Cosmetic lookup cache | Caches successful `AllCosmeticsArraySO.SearchForCosmeticSO` results while the catalog array is unchanged. | `Loading.CacheCosmeticLookups` |
+| Prop Hunt prefetch | Starts loading the Prop Hunt fallback prop while title data is still in flight. | `Loading.PrefetchPropHuntFallback` |
+| Incremental GC budget | Sets the incremental GC time slice (default 3 ms) when the build uses incremental GC. | `Performance.IncrementalGcBudgetMs` (0 = off) |
+| mod.io free-space probe | Answers mod.io's startup disk check with a direct Windows query. | `Storage.DirectModioFreeSpaceProbe` |
+| Teleport station fix | Retries unresolved teleport-station scene references and declines an online first-person teleport that would hit a missing one. | `Game Fixes.RepairTeleportStationReferences` |
+| Frame monitor, XR telemetry | Logs a performance summary every 30 s: frame intervals, p95, GPU/CPU time, XR render target. | always on |
+| Startup trace | For 90 s after launch, logs startup markers, frame gaps and main-thread stalls. | always on |
+| Network join timing | Logs how long room-join tasks take. | `Diagnostics.LogNetworkJoinDurations`, `Diagnostics.DetailedNetworkJoinTiming` |
+| Detailed startup timing | Times K-ID, mod.io and startup-stage methods. Adds startup cost. | `Diagnostics.DetailedStartupTiming` (off) |
+| Camera census | Logs every active camera and URP feature when the camera count changes (max 20 reports). | `Diagnostics.LogCameraCensus` |
 
-On PC, `GorillaTagger.Awake` activates `thirdPersonCamera` on every non-Android platform. This Cinemachine "shoulder camera" renders the scene a second time, every frame, to the desktop window, in addition to the headset view. On Low and Minimum hardware, while a headset is running, GorillaFlux now renders that desktop view without MSAA, HDR, shadows, post-processing, or post-process anti-aliasing. Its culling mask, field of view, and transform stay untouched, because Prop Hunt, private UI rooms, and LCK monitor output take over those properties. Without a running headset the shoulder camera can be the only view, so it is left unchanged. The headset image is not affected. Disable this with `Rendering.ReduceDesktopViewOnLowHardware=false`, for example when streaming the desktop window.
+### Rendering profiles
 
-Low and Minimum also turn off realtime reflection probe updates (`Rendering.DisableRealtimeReflectionProbesOnLowHardware`). Virtual Stump custom maps are allowed to include reflection probes, and each realtime probe re-renders a cubemap. Baked probes keep working. Minimum additionally caps skinning at two bones per vertex when the game uses four or more.
+`Rendering.HardwareProfile` defaults to `Automatic`. GTX 1050/1050 Ti and similar select `Low`; selected older
+GPUs and Intel HD/UHD graphics select `Minimum`; an unknown GPU reporting 3 GB VRAM or less selects `Low`.
+Everything else is `Standard`. No SteamVR or headset settings need changing.
 
-A camera census (`Diagnostics.LogCameraCensus`, on by default) logs every active camera with its target, eye, culling mask, MSAA/HDR, and URP shadow/post/stack settings. It also logs the URP asset's HDR, depth/opaque texture, SRP batcher, and lighting modes, plus the count of realtime reflection probes. It reports only when the number of cameras changes, at most 20 times per session, and skips loading. This shows which extra scene renders exist in each map, so the next pass can target them with evidence.
-
-Movement-related timing was inspected and deliberately left alone. On PC, `GorillaTagger.LateUpdate` sets `Time.fixedDeltaTime`, `GTPlayer.slideControl`, and the velocity history size from the headset refresh rate. The game's own 72Hz performance mode (`SetForcedRefreshRate`) is Android-only. Changing refresh or physics rate would change movement, so GorillaFlux does not.
-
-Build and checks pass. Runtime frame time, and the desktop camera's real share of GPU time, have not been measured with a headset.
-
-## Version 0.6.0: automatic low-hardware rendering
-
-No SteamVR, Link, or headset settings need to be changed to activate the profile. `Rendering.HardwareProfile` defaults to `Automatic`. GTX 1050 and 1050 Ti select `Low`; selected older GPUs and Intel HD/UHD graphics select `Minimum`. An unknown GPU with a reported VRAM capacity of 3GB or less selects `Low`. Other devices start with `Standard`.
-
-| Setting | Standard | Low, including GTX 1050 | Minimum |
+| Setting | Standard | Low | Minimum |
 | --- | --- | --- | --- |
-| Initial URP resolution | Existing value | Cap at 0.70 | Cap at 0.60 |
+| URP render scale cap | Existing value | 0.70 | 0.60 |
 | Adaptive resolution floor | 70% of baseline | 0.50 | 0.50 |
-| MSAA | Existing value | Cap at 2x | Cap at 1x |
-| Real-time shadows | Existing value; adaptive distance | Off by default | Off by default |
-| LOD bias | Existing value; adaptive detail | 60% of baseline | 45% of baseline |
-| Additional lights per object | Existing value | Cap at 2 | Cap at 2 |
-| Mipmapped texture size | Existing value | Half dimensions where supported | Half dimensions where supported |
-| Anisotropic filtering | Existing value | Disabled | Disabled |
-| Cosmetic particles | Game preference | Hidden using the native camera mask | Hidden using the native camera mask |
-| Map asset integration | Configured priority | Capped at BelowNormal | Capped at BelowNormal |
+| MSAA | Existing value | Cap 2x | Cap 1x |
+| Real-time shadows | Existing; adaptive distance | Off by default | Off by default |
+| LOD bias | Existing; adaptive detail | 60% of baseline | 45% of baseline |
+| Additional lights per object | Existing value | Cap 2 | Cap 2 |
+| Mipmapped textures | Existing value | Half size | Half size |
+| Anisotropic filtering | Existing value | Off | Off |
+| Realtime reflection probe updates | Existing value | Off | Off |
+| Skin weights | Existing value | Existing value | Cap 2 bones |
+| Cosmetic particles | Game preference | Hidden | Hidden |
+| Desktop shoulder camera (headset running) | Existing value | No MSAA/HDR/shadows/post | No MSAA/HDR/shadows/post |
+| Map loading thread priority | Configured | Capped at BelowNormal | Capped at BelowNormal |
 
-At a baseline scale of 1.0, a scale of 0.70 renders approximately 49% of the pixels; 0.50 renders approximately 25%. These are pixel-count ratios, not measured FPS gains. Lower resolution and texture sizes soften the image; reduced lighting and LOD change appearance. Collision geometry, simulation timing, player rigs, depth/opaque textures, and essential rendering features are preserved.
+The installed URP forwards camera render scale to `XRSystem.SetRenderScale`, so the cap also scales the
+headset render targets. Resolution changes are at least five seconds apart and pause during loading, app
+pause and the first ten seconds. With valid GPU timing the controller steps down under sustained pressure;
+without it, it makes at most two trial reductions and keeps them only if frame time improves. Every change is
+restored on shutdown, and a value the game changes after GorillaFlux is never overwritten.
 
-The installed Unity 6 URP pipeline forwards its camera render scale to `XRSystem.SetRenderScale`, which sets XR render-target scale. This makes the profile affect the headset render targets as well as URP camera rendering. Resolution changes are spaced at least five seconds apart because resizing targets can allocate textures. Adjustment pauses during tracked loading, application pause, and the first ten seconds of startup.
-
-Valid XR GPU timing is preferred. Unity `FrameTimingManager` provides a second GPU timing source when enabled by the game build. Stale or invalid timing is discarded. If neither source is available, sustained slow wall-frame intervals permit at most two trial reductions. The controller keeps a trial only when frame time improves, otherwise restores its original scale and stops further wall-time trials until the context is reset by loading or pause. When XR does not report refresh rate, the budget is explicitly logged as an estimated 90Hz budget.
-
-Changes are applied to loaded settings in memory. Setting restoration preserves an external change that replaced the mod's last value. Active URP assets are rechecked once a second to handle game quality or scene changes. Logs report the selected profile, URP scale, GPU timing source, available CPU timing, frame intervals, and XR render-target dimensions.
-
-Build and controller/ownership checks passed. Runtime image quality, compatibility with the friend's headset provider, and GTX 1050 frame rate remain unmeasured. The current local log is not a benchmark of the friend's computer. A GTX 1050 result requires the actual PC, headset, CPU, and runtime; software settings cannot establish that result by themselves.
-
-Unity documents the costs targeted by these settings in [URP performance configuration](https://docs.unity3d.com/6000.2/Documentation/Manual/urp/configure-for-better-performance.html).
-
-## Version 0.5.1
-
-An earlier game log reported an unresolved teleport-station friend collider. The installed `TeleportStation.Start` resolves scene references once, while later teleport methods reuse the stored fields. GorillaFlux now retries those exact game references when a teleport is attempted. If an online first-person teleport still lacks a required reference, it does not start the game's teleport sequence, which otherwise reaches friend-collider accesses after disabling movement. This is a targeted guard for a missing scene reference; normal movement and room logic are unchanged.
-
-The same log reported use of `Camera.stereoTargetEye` under a Scriptable Render Pipeline. The installed `LckWallCameraSpawner.CreatePrewarmCamera` makes that call. GorillaFlux skips it when a Scriptable Render Pipeline is configured and preserves it for the built-in renderer.
-
-Both fixes can be disabled independently under `Game Fixes` in the BepInEx config file.
-
-## Version 0.5.0
-
-Startup patching now installs only the two top-level room join timers by default. Individual join-stage timers require `Diagnostics.DetailedNetworkJoinTiming=true`, and K-ID constructor/task timers require `Diagnostics.DetailedStartupTiming=true`. The last no-headset local log spent 265.9 ms applying 13 join timer patches and 78.5 ms applying two K-ID timer patches; the new startup cost needs a fresh run to measure.
-
-Async load tracking uses dense active lists, so each frame checks the loads that are actually pending instead of 256 fixed slots. Frame reporting uses a half-millisecond histogram for approximate p95 latency and no longer sorts thousands of samples on the game thread every 30 seconds. Adaptive visual quality captures current game settings when it first lowers quality, allowing for settings changed after plugin startup.
-
-Installed game code was inspected for the requested gameplay paths. `GorillaComputer.PressButton` already calls `UpdateScreen` immediately. `ZoneManagement.SetZones` already changes the camera far clip plane and asynchronously loads or unloads map scenes. Photon and Fusion player list updates pool player objects, and core locomotion update methods showed no obvious recurring heap allocations. GorillaFlux leaves movement, friend state, room authority, and anti-cheat handling to the game.
-
-## Earlier loading changes
-
-Unity scene loads and Addressables scene loads now get a separate map loading thread setting. Scene operations keep any higher priority requested by the game. The default map loading thread priority is `Normal`; general asset loads retain `BelowNormal`. Successful cosmetic catalog lookups are cached only while the same catalog array remains loaded. Room join logs identify the local client stage that completed. The existing Prop Hunt fallback prefetch remains in place.
-
-Unity documents that `Normal` allows up to 10 ms of main thread asset integration in a frame, compared with 4 ms for `BelowNormal`. Map loads may therefore finish sooner at the cost of higher frame times while loading. `MapLoadingThreadPriority` can be set to `BelowNormal` if that tradeoff is undesirable.
-
-The user reported about two seconds of white window immediately after the game window opens. The latest log starts GorillaFlux at process +1.96 seconds, after much of that interval. It also shows a 5.96 second main frame gap and a later 2.06 second gap with no headset detected and failed Steamworks initialization. Those observations cannot establish a normal VR launch or online join time.
+At scale 0.70 about 49% of the pixels are rendered; these are pixel ratios, not measured FPS gains.
 
 ## Build and install
 
-Run `dotnet build GorillaFlux.slnx -c Release -p:CI=TRUE` to build without copying to the game. A regular Release build copies the DLL to `BepInEx/plugins/GorillaFlux/GorillaFlux.dll`. Settings are in `BepInEx/config/com.gorillaflux.performance.cfg`. Remove the plugin DLL to disable it.
+```
+dotnet build GorillaFlux.slnx -c Release -p:CI=TRUE
+dotnet run --project tests/GorillaFlux.Checks -c Release
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/GorillaFlux.Checks/Check-InstalledApi.ps1
+```
 
-Run `dotnet run --project Checks/GorillaFlux.Checks.csproj -c Release` for the independent policy/controller/ownership checks. They execute no game or Unity native calls and do not measure VR performance.
+The first command builds without touching the game. Dropping `-p:CI=TRUE` also copies the DLL to
+`BepInEx/plugins/GorillaFlux/GorillaFlux.dll` (game path in `src/GorillaFlux/Directory.Build.props`). The checks
+cover pure controller/profile/ownership logic and the installed game's API shape; they execute no game code.
+Remove the plugin DLL to uninstall.
 
-Run `./Checks/Check-InstalledApi.ps1` in PowerShell 7 to check current installed method signatures and the URP-to-XR scaling path without executing game methods.
+Packaged builds are in `Releases/`. Engineering history, evidence and open questions are in `MODLOG.md`.
+Contributors and coding agents: read `AGENTS.md` first.
 
-The mod uses no extracted game assets and should be built against the assemblies from the user's installed game. Build success does not establish startup or VR performance; compare fresh BepInEx and Player logs during a normal Steam launch.
+## Not verified
+
+Runtime frame rate on target hardware (for example a GTX 1050 with a headset) has not been measured. Build
+success and the checks do not establish startup or VR performance; compare fresh BepInEx and Player logs from a
+normal Steam launch.

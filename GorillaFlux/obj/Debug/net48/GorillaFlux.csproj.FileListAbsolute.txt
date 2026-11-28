@@ -1,9 +1,0 @@
-C:\Users\genne\source\repos\GorillaFlux\GorillaFlux\bin\Debug\net48\GorillaFlux.dll
-C:\Users\genne\source\repos\GorillaFlux\GorillaFlux\bin\Debug\net48\GorillaFlux.pdb
-C:\Users\genne\source\repos\GorillaFlux\GorillaFlux\obj\Debug\net48\GorillaFlux.csproj.AssemblyReference.cache
-C:\Users\genne\source\repos\GorillaFlux\GorillaFlux\obj\Debug\net48\GorillaFlux.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\genne\source\repos\GorillaFlux\GorillaFlux\obj\Debug\net48\GorillaFlux.AssemblyInfoInputs.cache
-C:\Users\genne\source\repos\GorillaFlux\GorillaFlux\obj\Debug\net48\GorillaFlux.AssemblyInfo.cs
-C:\Users\genne\source\repos\GorillaFlux\GorillaFlux\obj\Debug\net48\GorillaFlux.csproj.CoreCompileInputs.cache
-C:\Users\genne\source\repos\GorillaFlux\GorillaFlux\obj\Debug\net48\GorillaFlux.dll
-C:\Users\genne\source\repos\GorillaFlux\GorillaFlux\obj\Debug\net48\GorillaFlux.pdb
