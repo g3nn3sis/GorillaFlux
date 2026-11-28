@@ -13,6 +13,7 @@ internal static class Program
         GpuPressureAndRecovery();
         FrameTimeTrials();
         SuspendedAndInvalidSamples();
+        ProfileStepDownRules();
         SettingOwnership();
         Console.WriteLine($"Passed {_checks} policy/controller/ownership checks. These checks do not measure live Unity or GPU performance.");
     }
@@ -143,6 +144,37 @@ internal static class Program
             decisions[control.Decision] = count + 1;
         }
         return decisions;
+    }
+
+    private static void ProfileStepDownRules()
+    {
+        const float budgetMs = 13.89f;
+        const float frameSeconds = 1f / 72f;
+        var steps = FeedStepDown(new ProfileStepDown(), HardwareProfile.Standard, 20f, budgetMs, 900, frameSeconds, true);
+        Check(steps == 1, "sustained misses at exhausted resolution step down once per window");
+        var stepper = new ProfileStepDown();
+        FeedStepDown(stepper, HardwareProfile.Standard, 20f, budgetMs, 900, frameSeconds, true);
+        Check(stepper.Floor == HardwareProfile.Low, "Standard steps down to Low");
+        Check(FeedStepDown(stepper, HardwareProfile.Low, 20f, budgetMs, 900, frameSeconds, true) == 0, "second step waits for the cooldown");
+        Check(FeedStepDown(stepper, HardwareProfile.Low, 20f, budgetMs, 1800, frameSeconds, true) == 1 && stepper.Floor == HardwareProfile.Minimum, "Low steps down to Minimum after the cooldown");
+        Check(FeedStepDown(stepper, HardwareProfile.Minimum, 40f, budgetMs, 3600, frameSeconds, true) == 0, "Minimum never steps further");
+        Check(FeedStepDown(new ProfileStepDown(), HardwareProfile.Standard, 20f, budgetMs, 3600, frameSeconds, false) == 0, "resolution headroom prevents a profile step");
+        Check(FeedStepDown(new ProfileStepDown(), HardwareProfile.Standard, 12f, budgetMs, 3600, frameSeconds, true) == 0, "frames inside the budget keep the profile");
+        Check(FeedStepDown(new ProfileStepDown(), HardwareProfile.Standard, 150f, budgetMs, 3600, frameSeconds, true) == 0, "hitches are not evidence for a step");
+        var known = new ProfileStepDown();
+        FeedStepDown(known, HardwareProfile.Low, 20f, budgetMs, 900, frameSeconds, true);
+        Check(known.Floor == HardwareProfile.Minimum, "a name-selected Low profile steps to Minimum");
+        Check(ProfileStepDown.MoreReduced(HardwareProfile.Standard, HardwareProfile.Low) == HardwareProfile.Low, "floor reduces a Standard selection");
+        Check(ProfileStepDown.MoreReduced(HardwareProfile.Minimum, HardwareProfile.Low) == HardwareProfile.Minimum, "floor never raises a selection");
+    }
+
+    private static int FeedStepDown(ProfileStepDown stepDown, HardwareProfile current, float frameMs, float budgetMs, int frames, float frameSeconds, bool resolutionExhausted)
+    {
+        var steps = 0;
+        for (var i = 0; i < frames; i++)
+            if (stepDown.Observe(current, frameMs, budgetMs, frameSeconds, resolutionExhausted))
+                steps++;
+        return steps;
     }
 
     private static bool Near(float actual, float expected) => Math.Abs(actual - expected) < 0.001f;

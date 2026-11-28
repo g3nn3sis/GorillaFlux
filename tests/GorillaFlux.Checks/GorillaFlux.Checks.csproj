@@ -10,5 +10,6 @@
     <Compile Include="../../src/GorillaFlux/Core/OwnedSetting.cs" Link="Linked/OwnedSetting.cs" />
     <Compile Include="../../src/GorillaFlux/Features/Rendering/HardwareProfile.cs" Link="Linked/HardwareProfile.cs" />
     <Compile Include="../../src/GorillaFlux/Features/Rendering/AdaptiveResolutionController.cs" Link="Linked/AdaptiveResolutionController.cs" />
+    <Compile Include="../../src/GorillaFlux/Features/Rendering/ProfileStepDown.cs" Link="Linked/ProfileStepDown.cs" />
   </ItemGroup>
 </Project>

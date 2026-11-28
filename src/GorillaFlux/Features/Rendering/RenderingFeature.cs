@@ -13,12 +13,14 @@ internal sealed class RenderingFeature : Feature
     private const float RefreshIntervalSeconds = 1f;
     private const float StandardMinimumScale = 0.7f;
     private const float MinimumProfileMaxScale = 0.6f;
+    private const float ScaleTolerance = 0.001f;
     private static RenderingFeature? _active;
 
     private readonly RenderingConfig _config;
     private readonly XrTelemetryFeature _xr;
     private readonly CosmeticParticlePolicy _particles = new();
     private readonly DesktopViewQuality _desktop = new();
+    private readonly ProfileStepDown _stepDown = new();
     private string _device = "";
     private int _graphicsMemoryMb;
     private float _startedAt;
@@ -49,7 +51,7 @@ internal sealed class RenderingFeature : Feature
         _device = SystemInfo.graphicsDeviceName;
         _graphicsMemoryMb = SystemInfo.graphicsMemorySize;
         _startedAt = Time.realtimeSinceStartup;
-        SetProfile(HardwareProfileRules.Select(_config.HardwareProfile.Value, _device, _graphicsMemoryMb));
+        SetProfile(SelectProfile());
         State.DescribeRendering = Describe;
         _active = this;
         Patches.Apply(typeof(CosmeticParticlePatch));
@@ -85,9 +87,15 @@ internal sealed class RenderingFeature : Feature
             _controller.Resume();
             _suspended = false;
         }
-        var changed = _controller.Observe(_xr.GpuAvailable ? _xr.GpuMs : State.FrameIntervalMs, _xr.FrameBudgetMs, Time.unscaledDeltaTime, _xr.GpuAvailable);
+        var frameMs = _xr.GpuAvailable ? _xr.GpuMs : State.FrameIntervalMs;
+        var changed = _controller.Observe(frameMs, _xr.FrameBudgetMs, Time.unscaledDeltaTime, _xr.GpuAvailable);
         if (changed)
             Apply();
+        if (CanStepDown() && _stepDown.Observe(_profile, frameMs, _xr.FrameBudgetMs, Time.unscaledDeltaTime, ResolutionExhausted()))
+        {
+            Log.LogInfo($"Frames kept missing the {_xr.FrameBudgetMs:F2}ms headset budget at resolution cap {_controller.Scale:F2}; stepping rendering profile down to {_stepDown.Floor}.");
+            _nextRefreshAt = now;
+        }
         if (_controller.Decision != ResolutionDecision.None)
             Log.LogInfo($"Resolution control {_controller.Decision}: cap {_controller.Scale:F2}; timing {(_xr.GpuAvailable ? _xr.GpuSource : "wall frame interval")}; frame budget {_xr.FrameBudgetMs:F2}ms. Unresponsive fallback: {_controller.FrameTimeUnresponsive}.");
     }
@@ -105,6 +113,17 @@ internal sealed class RenderingFeature : Feature
 
     private bool CanAdapt(float now) =>
         _config.AdaptiveVisualQuality.Value && !State.Paused && !State.Loading && now - _startedAt >= StartupGraceSeconds && _pipeline?.Asset != null;
+
+    private bool CanStepDown() =>
+        _config.AutomaticProfileStepDown.Value && _config.HardwareProfile.Value == HardwareProfile.Automatic && _headsetRunning && _xr.RefreshRateKnown;
+
+    private bool ResolutionExhausted() => _controller.Scale <= _minimum + ScaleTolerance || _controller.FrameTimeUnresponsive;
+
+    private HardwareProfile SelectProfile()
+    {
+        var selected = HardwareProfileRules.Select(_config.HardwareProfile.Value, _device, _graphicsMemoryMb);
+        return _config.HardwareProfile.Value == HardwareProfile.Automatic ? ProfileStepDown.MoreReduced(selected, _stepDown.Floor) : selected;
+    }
 
     private void Suspend()
     {
@@ -131,7 +150,7 @@ internal sealed class RenderingFeature : Feature
 
     private void RefreshProfile()
     {
-        var next = HardwareProfileRules.Select(_config.HardwareProfile.Value, _device, _graphicsMemoryMb);
+        var next = SelectProfile();
         var (maximum, minimum) = ScaleRange(next);
         if (next == _profile && Math.Abs(maximum - _maximum) < 0.001f && Math.Abs(minimum - _minimum) < 0.001f)
             return;

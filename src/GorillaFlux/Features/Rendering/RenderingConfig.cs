@@ -16,6 +16,7 @@ internal sealed class RenderingConfig
         LowHardwareTextureMipmapLimit = config.Bind("Rendering", "LowHardwareTextureMipmapLimit", 1, "Global mipmapped-texture limit for Low and Minimum hardware. One uses half dimensions for affected textures. Does not change render textures or non-mipmapped textures.");
         DisableCosmeticParticlesOnLowHardware = config.Bind("Rendering", "DisableCosmeticParticlesOnLowHardware", true, "Use the game's cosmetic-particle camera mask to reduce particle overdraw on Low and Minimum hardware.");
         ReduceDesktopViewOnLowHardware = config.Bind("Rendering", "ReduceDesktopViewOnLowHardware", true, "While a headset is running on Low and Minimum hardware, render the desktop-window shoulder camera without MSAA, HDR, shadows, or post-processing. The headset view is not affected.");
+        AutomaticProfileStepDown = config.Bind("Rendering", "AutomaticProfileStepDown", true, "With HardwareProfile Automatic and a headset running, step down to Low and then Minimum when more than half of the frames over ten seconds miss the headset refresh budget although resolution control has no room left. Works on any GPU, recognised or not; costs visual detail for the rest of the session.");
         DisableRealtimeReflectionProbesOnLowHardware = config.Bind("Rendering", "DisableRealtimeReflectionProbesOnLowHardware", true, "Stop realtime reflection probe updates on Low and Minimum hardware. Baked reflection probes are preserved.");
     }
 
@@ -30,4 +31,5 @@ internal sealed class RenderingConfig
     internal ConfigEntry<bool> DisableCosmeticParticlesOnLowHardware { get; }
     internal ConfigEntry<bool> ReduceDesktopViewOnLowHardware { get; }
     internal ConfigEntry<bool> DisableRealtimeReflectionProbesOnLowHardware { get; }
+    internal ConfigEntry<bool> AutomaticProfileStepDown { get; }
 }
