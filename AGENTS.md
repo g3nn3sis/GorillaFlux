@@ -46,9 +46,9 @@ README.md                         user-facing description and settings
 ```
 
 Current features (area → feature): Telemetry → XR telemetry, Frame monitor · Rendering → Rendering ·
-Memory → Incremental GC budget · Loading → Load scheduling · Cosmetics → Cosmetic lookup cache ·
+Memory → Incremental GC budget · Loading → Load scheduling, Monke Blocks texture array · Cosmetics → Cosmetic lookup cache ·
 PropHunt → Prop Hunt prefetch · Networking → Network join timing · Storage → mod.io free-space probe ·
-GameFixes → Teleport station fix · Diagnostics → Startup trace, Detailed startup timing, Camera census.
+GameFixes → Teleport station fix · Startup → Desktop only · Diagnostics → Startup trace, Detailed startup timing, Camera census.
 
 ## Architecture rules
 
