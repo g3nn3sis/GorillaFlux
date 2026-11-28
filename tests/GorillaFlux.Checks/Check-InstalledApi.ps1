@@ -80,6 +80,7 @@ try {
         if ($storageType) { break }
         $assembly.Dispose()
     }
+    Assert-Shape ($null -ne $storageType -and $storageType.Module.Assembly.Name.Name -eq 'Modio') 'mod.io storage type in assembly Modio'
     $freeSpace = $storageType.Methods | Where-Object Name -EQ 'GetAvailableFreeSpace'
     $driveCalls = @($freeSpace.Body.Instructions | Where-Object { "$($_.Operand)" -match 'DriveInfo::get_AvailableFreeSpace' })
     Assert-Shape ($driveCalls.Count -eq 1) 'mod.io DriveInfo free-space call'

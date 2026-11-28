@@ -15,11 +15,12 @@ namespace GorillaFlux.Features.Storage;
 [HarmonyPatch]
 internal static class ModioFreeSpacePatch
 {
+    private const string StorageTypeName = "Modio.FileIO.BaseDataStorage, Modio";
     private static int _logged;
 
     private static MethodBase? TargetMethod()
     {
-        var storage = AccessTools.TypeByName("Modio.FileIO.BaseDataStorage");
+        var storage = Type.GetType(StorageTypeName, throwOnError: false);
         return storage == null ? null : AccessTools.DeclaredMethod(storage, "GetAvailableFreeSpace");
     }
 
