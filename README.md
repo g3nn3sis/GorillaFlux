@@ -16,6 +16,7 @@ names below are `Section.Key`.
 | Rendering | Picks a hardware profile and lowers URP/quality settings for weak GPUs; adapts render scale to frame timing. See below. | `Performance.AdaptiveVisualQuality` (adaptive part), `Rendering.HardwareProfile` |
 | Load scheduling | Raises scene-load queue priority and sets Unity's loading thread priority while loads are pending. | — |
 | Cosmetic lookup cache | Caches successful `AllCosmeticsArraySO.SearchForCosmeticSO` results while the catalog array is unchanged. | `Loading.CacheCosmeticLookups` |
+| Monke Blocks texture array | Builds the Monke Blocks piece texture array once with 8-bit copies (identical pixels) and reuses it for the second table, instead of two float-path builds on the main thread at startup. | `Loading.ShareMonkeBlocksTextureArray` |
 | Prop Hunt prefetch | Starts loading the Prop Hunt fallback prop while title data is still in flight. | `Loading.PrefetchPropHuntFallback` |
 | Incremental GC budget | Sets the incremental GC time slice (default 3 ms) when the build uses incremental GC. | `Performance.IncrementalGcBudgetMs` (0 = off) |
 | mod.io free-space probe | Answers mod.io's startup disk check with a direct Windows query. | `Storage.DirectModioFreeSpaceProbe` |

@@ -84,6 +84,13 @@ try {
     $freeSpace = $storageType.Methods | Where-Object Name -EQ 'GetAvailableFreeSpace'
     $driveCalls = @($freeSpace.Body.Instructions | Where-Object { "$($_.Operand)" -match 'DriveInfo::get_AvailableFreeSpace' })
     Assert-Shape ($driveCalls.Count -eq 1) 'mod.io DriveInfo free-space call'
+    $buildSharedMaterial = @($gameTypes['BuilderRenderer'].Methods | Where-Object Name -EQ 'BuildSharedMaterial')
+    $instructionText = ($buildSharedMaterial[0].Body.Instructions | ForEach-Object {
+        if ($_.Operand -is [Mono.Cecil.Cil.Instruction]) { "$($_.OpCode.Code) IL_$($_.Operand.Offset)" } else { "$($_.OpCode.Code) $($_.Operand)" }
+    }) -join "`n"
+    $hasher = [System.Security.Cryptography.SHA256]::Create()
+    $instructionHash = -join ($hasher.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($instructionText)) | ForEach-Object { $_.ToString('x2') })
+    Assert-Shape ($buildSharedMaterial.Count -eq 1 -and $instructionHash -eq '0889318b7b59de364f093a08d42753589b15e3e79d22adac3d18899f0fbb66dd') 'BuilderRenderer.BuildSharedMaterial body replaced by the texture array prefix is unchanged'
     Write-Output "Passed $script:checks installed-assembly API/IL checks. No Unity native or game method was executed."
 }
 finally {

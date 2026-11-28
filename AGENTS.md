@@ -106,6 +106,11 @@ These are the non-obvious reasons behind the code. They live here, not in commen
   "resolution exhausted" as either the scale floor or the controller's frame-time-unresponsive verdict, because
   Low/Minimum also cut draw calls (LOD bias, lights, shadows) and help CPU-bound frames. It never steps back up,
   to avoid oscillating between profiles.
+- The Monke Blocks texture array prefix replaces `BuilderRenderer.BuildSharedMaterial` outright, so the API check
+  pins a SHA-256 of that method's IL; when it fails, re-read the new body and mirror it before updating the hash.
+  `GetPixels32`/`SetPixels32` give byte-identical RGBA32 results for the game's 8-bit BC7 sources (verified in game:
+  0 differing pixels over 255 textures and 9 mips). Sharing the array is safe because the game never destroys or
+  writes to it after `Apply(makeNoLongerReadable: true)`.
 - `AccessTools.TypeByName` scans every loaded assembly when the type is not in the first one it tries; use an
   assembly-qualified `Type.GetType` on startup paths (it cost 213–238 ms for the mod.io storage type).
 - Hardware matching requires the model number to end where the name ends, so `RX 550` does not match `RX 5500`.

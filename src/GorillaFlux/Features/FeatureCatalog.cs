@@ -29,6 +29,7 @@ internal static class FeatureCatalog
             new LoadSchedulingFeature(context),
             new RenderingFeature(context, xr),
             new CosmeticLookupFeature(context),
+            new BuilderTextureArrayFeature(context),
             new PropHuntPrefetchFeature(context),
             new NetworkJoinTimingFeature(context),
             new StartupTimingFeature(context, startupTrace),

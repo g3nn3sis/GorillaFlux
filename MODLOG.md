@@ -1,5 +1,36 @@
 # GorillaFlux mod log
 
+## 2026-11-28: startup timeline, mod costs, Monke Blocks texture array
+
+Measured with a throwaway BepInEx probe (scratchpad only, removed after each run) that timestamps every Unity log
+line, scene event and early frame from process start. Same PC and setup as the entry below, XR pre-init override
+active.
+
+| Phase (all mods loaded) | Time |
+| --- | --- |
+| Process start to GorillaFlux load | 2.4–2.5 s |
+| Plugins loaded after GorillaFlux (UnityExplorer) | ~1.7 s |
+| First scene asset load (`activeSceneChanged` to first scene Awake log) | ~2.0–2.1 s |
+| Scene Awake (LCK, network systems, Mothership, localisation) | ~1.5 s |
+| Start and first frame | ~1.15 s |
+| Frame 0 to frame 1 stall | ~1.9 s, of which 1.17 s was Monke Blocks |
+
+- Mod costs, measured by temporarily moving the folders out (restored after): first frame at 9.42 s with all
+  mods, 7.71 s without UnityExplorer, 7.19 s without UnityExplorer and Zetori. Frame 2: 11.63 / 9.93 / 9.02 s.
+  BepInEx itself plus GorillaFlux sit inside the 0.9 s between ReShade's first D3D11 device and GorillaFlux's load.
+  Moving GorillaFlux off BepInEx would not remove BepInEx, which the other mods need.
+- Raising `asyncUploadTimeSlice` to 33 ms, `asyncUploadBufferSize` to 256 MB and loading priority to High before
+  the first scene changed first frame by 0.2 s (9.19 vs 9.39 s, one run each): within noise, not adopted. Defaults
+  observed: BelowNormal, 2 ms, 16 MB, persistent buffer.
+- `BuilderTable.InitIfNeeded` calls `BuilderRenderer.BuildRenderer` for two tables with the same piece list. Each
+  `BuildSharedMaterial` built a 255-slice RGBA32 `Texture2DArray` from BC7 textures through float `GetPixels`:
+  588 ms and 583 ms on the main thread. New feature `Loading.ShareMonkeBlocksTextureArray` (default true) builds
+  with `GetPixels32`/`SetPixels32` (545 ms vs 420 ms in an in-game comparison, 0 differing pixels across all
+  slices and mips) and gives the second table the same array. Measured after: 488 ms + 16 ms for the two
+  `BuildRenderer` calls (was 618 + 594 ms); frame 1 at 10.33 s instead of 11.13–11.26 s. The IL of the replaced
+  method is pinned by hash in the API check (39 checks). Unverified: Monke Blocks visuals were not inspected in a
+  headset; equality rests on the pixel comparison and on the array being the same object.
+
 ## 2026-11-28: two logged game faults investigated, no patch needed
 
 Both warnings from the 2026-11-28 Player.log were traced against 1.1.152; neither has a visible effect, so no patch
