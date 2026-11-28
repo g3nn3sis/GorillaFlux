@@ -1,5 +1,29 @@
 # GorillaFlux mod log
 
+## 2026-11-28: init-method profile, GPU Monke Blocks array, desktop-only start
+
+Measured with a throwaway profiler probe (scratchpad only, removed after use) that timed all 1,783 declared
+`Awake`/`Start`/`OnEnable`/`Initialize`/`Init`/`InitIfNeeded`/`Setup` methods of Assembly-CSharp MonoBehaviours.
+Together they account for about 1.5 s; the rest of the ~7 s before the first frame is native Unity work. Largest:
+`BuilderTable.InitIfNeeded` 564 ms (Monke Blocks), `CrittersActor.OnEnable` 182 ms (one 158 ms call),
+`VRRigCache.Awake` 122 ms, `CosmeticsController.Awake` 93 ms, `SteamManager.Awake` 77 ms (native Steam init),
+`GtLckServiceInitializer.Awake` 50 ms. Critters, rig cache and network/Steam initialisation are game-state or
+network systems and were left alone.
+
+- Monke Blocks: the 255 piece textures are all `RGBA_BC7_SRGB` 256x256 with full mip chains. New
+  `Loading.CopyMonkeBlocksTexturesOnGpu` (default true) copies them with `Graphics.CopyTexture` into a BC7
+  `Texture2DArray`: measured 16–18 ms instead of 445 ms (CPU path) or 588 ms (game), frame 0 to frame 1 now
+  0.70 s (was 1.87 s originally). VRAM for the array drops from about 89 MB (RGBA32) to about 22 MB, by
+  arithmetic, not measured. Unverified: visual comparison in a headset; lower mips now come from the game's
+  compressed mips instead of a runtime box filter.
+- SteamVR: with SteamVR open (`vrmonitor` running) and the wireless headset disconnected, the XR loader's
+  `VR_Init` blocked the main thread for 11.8 s and failed with 215, in two runs; with SteamVR closed it had failed
+  within 0.1 s. `VR_IsHmdPresent` returned true in 29 ms in that state, so an automatic skip cannot work. New
+  opt-in `Startup.DesktopOnly` skips `OpenVRLoader.Initialize`: first frame 8.86 s instead of 20.46 s in the same
+  state. Left off on this PC so VR keeps working.
+- ReShade was removed from the game folder by the user during this session; measurements before and after are
+  not strictly comparable.
+
 ## 2026-11-28: startup timeline, mod costs, Monke Blocks texture array
 
 Measured with a throwaway BepInEx probe (scratchpad only, removed after each run) that timestamps every Unity log

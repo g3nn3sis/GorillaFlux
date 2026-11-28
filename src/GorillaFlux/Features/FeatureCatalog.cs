@@ -8,6 +8,7 @@ using GorillaFlux.Features.Memory;
 using GorillaFlux.Features.Networking;
 using GorillaFlux.Features.PropHunt;
 using GorillaFlux.Features.Rendering;
+using GorillaFlux.Features.Startup;
 using GorillaFlux.Features.Storage;
 using GorillaFlux.Features.Telemetry;
 
@@ -25,6 +26,7 @@ internal static class FeatureCatalog
             startupTrace,
             xr,
             frames,
+            new DesktopOnlyFeature(context),
             new IncrementalGcFeature(context),
             new LoadSchedulingFeature(context),
             new RenderingFeature(context, xr),

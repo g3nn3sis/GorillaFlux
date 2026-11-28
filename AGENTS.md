@@ -111,6 +111,12 @@ These are the non-obvious reasons behind the code. They live here, not in commen
   `GetPixels32`/`SetPixels32` give byte-identical RGBA32 results for the game's 8-bit BC7 sources (verified in game:
   0 differing pixels over 255 textures and 9 mips). Sharing the array is safe because the game never destroys or
   writes to it after `Apply(makeNoLongerReadable: true)`.
+- The GPU Monke Blocks path creates the array with `DontInitializePixels` and fills it with `Graphics.CopyTexture`,
+  so its CPU copy is never valid; nothing may call `Apply` on it. It only runs when every texture shares the first
+  one's GraphicsFormat, size and a full mip chain, otherwise the CPU build runs.
+- `Startup.DesktopOnly` is opt-in because nothing can tell whether a headset will connect: `VR_IsHmdPresent`
+  returned true in 29 ms with SteamVR open and the wireless headset disconnected, and `VR_Init` then blocked for
+  11.8 s before failing with 215. Skipping `OpenVRLoader.Initialize` returns the same `false` as that failure.
 - `AccessTools.TypeByName` scans every loaded assembly when the type is not in the first one it tries; use an
   assembly-qualified `Type.GetType` on startup paths (it cost 213–238 ms for the mod.io storage type).
 - Hardware matching requires the model number to end where the name ends, so `RX 550` does not match `RX 5500`.

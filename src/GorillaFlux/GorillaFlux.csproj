@@ -22,6 +22,8 @@
     <Reference Include="UnityEngine.CoreModule" HintPath="$(GameAssemblyPath)\UnityEngine.CoreModule.dll" />
     <Reference Include="UnityEngine.SubsystemsModule" HintPath="$(GameAssemblyPath)\UnityEngine.SubsystemsModule.dll" />
     <Reference Include="UnityEngine.XRModule" HintPath="$(GameAssemblyPath)\UnityEngine.XRModule.dll" />
+    <Reference Include="Unity.XR.Management" HintPath="$(GameAssemblyPath)\Unity.XR.Management.dll" />
+    <Reference Include="Unity.XR.OpenVR" HintPath="$(GameAssemblyPath)\Unity.XR.OpenVR.dll" />
   </ItemGroup>
   <ItemDefinitionGroup>
     <Reference>
