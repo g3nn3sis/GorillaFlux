@@ -59,10 +59,15 @@ try {
     Assert-Shape ($displayCall.Count -gt 0) 'XRSystem forwards to display render-target scaling'
     $gameTypes = @{}
     foreach ($type in $game.MainModule.GetTypes()) { $gameTypes[$type.FullName.Replace('/', '+')] = $type }
-    foreach ($target in @('PropHuntPools|StartInitializingPropsList', 'PropHuntPools|_HandleOnTitleDataPropsListLoaded', 'NetworkSystemPUN|ConnectToRoom')) {
+    foreach ($target in @('PropHuntPools|StartInitializingPropsList', 'PropHuntPools|_HandleOnTitleDataPropsListLoaded')) {
         $typeName, $methodName = $target.Split('|')
         $type = $gameTypes[$typeName]
         Assert-Shape ($null -ne $type -and @($type.Methods | Where-Object Name -EQ $methodName).Count -gt 0) $target
+    }
+    $punType = $gameTypes['NetworkSystemPUN']
+    foreach ($name in @('ConnectToRoom', 'CacheRegionInfo', 'MakeOrFindRoom', 'TryJoinRoom', 'TryJoinRoomInRegion', 'TryCreateRoom', 'JoinRandomPublicRoom', 'AwaitSceneReady')) {
+        $overloads = @($punType.Methods | Where-Object Name -EQ $name)
+        Assert-Shape ($overloads.Count -eq 1 -and $overloads[0].ReturnType.FullName.StartsWith('System.Threading.Tasks.Task')) "NetworkSystemPUN.$name join target"
     }
     $start = $gameTypes['PropHuntPools'].Methods | Where-Object Name -EQ 'StartInitializingPropsList'
     Assert-Shape ($start.Parameters.Count -ge 2 -and $start.Parameters[1].Name -eq 'fallbackCosmeticSO') 'Prop Hunt fallback parameter name'

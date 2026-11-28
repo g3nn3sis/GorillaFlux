@@ -27,6 +27,7 @@ internal sealed class NetworkJoinTimingFeature : Feature
     internal override void OnEnable()
     {
         _active = this;
+        LogTargetResolutionTime();
         Patches.Apply(typeof(NetworkJoinTimingPatch));
         if (_detailed.Value)
             Patches.Apply(typeof(NetworkJoinStageTimingPatch));
@@ -45,6 +46,15 @@ internal sealed class NetworkJoinTimingFeature : Feature
         task?.ContinueWith(
             completed => _samples.Enqueue(new JoinSample(stage, Clock.MsSince(startedAt), completed.Status)),
             CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+    }
+
+    private void LogTargetResolutionTime()
+    {
+        var startedAt = Clock.Now;
+        var resolved = 0;
+        foreach (var _ in NetworkJoinTargets.Find(NetworkJoinTargets.MainTargetNames))
+            resolved++;
+        Log.LogInfo($"Resolved {resolved} network join target(s) in {Clock.MsSince(startedAt):F1}ms.");
     }
 
     private readonly struct JoinSample

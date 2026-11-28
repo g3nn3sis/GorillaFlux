@@ -8,11 +8,22 @@ namespace GorillaFlux.Features.Networking;
 
 internal static class NetworkJoinTargets
 {
-    internal static IEnumerable<MethodBase> Find(System.Func<string, bool> isTarget)
+    internal static readonly string[] MainTargetNames = { "ConnectToRoom" };
+
+    internal static readonly string[] StageTargetNames =
     {
-        foreach (var method in AccessTools.GetDeclaredMethods(typeof(NetworkSystemPUN)))
-            if (isTarget(method.Name) && typeof(Task).IsAssignableFrom(method.ReturnType))
+        "CacheRegionInfo", "MakeOrFindRoom", "TryJoinRoom", "TryJoinRoomInRegion", "TryCreateRoom",
+        "JoinRandomPublicRoom", "AwaitSceneReady",
+    };
+
+    internal static IEnumerable<MethodBase> Find(string[] methodNames)
+    {
+        foreach (var name in methodNames)
+        {
+            var method = AccessTools.DeclaredMethod(typeof(NetworkSystemPUN), name);
+            if (method != null && typeof(Task).IsAssignableFrom(method.ReturnType))
                 yield return method;
+        }
     }
 
     internal static string Describe(MethodBase method) => $"{method.DeclaringType?.Name}.{method.Name}";
@@ -21,7 +32,7 @@ internal static class NetworkJoinTargets
 [HarmonyPatch]
 internal static class NetworkJoinTimingPatch
 {
-    private static IEnumerable<MethodBase> TargetMethods() => NetworkJoinTargets.Find(static name => name == "ConnectToRoom");
+    private static IEnumerable<MethodBase> TargetMethods() => NetworkJoinTargets.Find(NetworkJoinTargets.MainTargetNames);
 
     private static void Prefix(out long __state) => __state = Clock.Now;
 
@@ -32,9 +43,7 @@ internal static class NetworkJoinTimingPatch
 [HarmonyPatch]
 internal static class NetworkJoinStageTimingPatch
 {
-    private static IEnumerable<MethodBase> TargetMethods() => NetworkJoinTargets.Find(static name => name
-        is "Connect" or "CacheRegionInfo" or "MakeOrFindRoom" or "MakeOrJoinRoom" or "TryJoinRoom"
-        or "TryJoinRoomInRegion" or "TryCreateRoom" or "JoinRandomPublicRoom" or "AwaitSceneReady");
+    private static IEnumerable<MethodBase> TargetMethods() => NetworkJoinTargets.Find(NetworkJoinTargets.StageTargetNames);
 
     private static void Prefix(out long __state) => __state = Clock.Now;
 

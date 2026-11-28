@@ -110,6 +110,8 @@ These are the non-obvious reasons behind the code. They live here, not in commen
 - The teleport-station guard only declines the online first-person path, the one that dereferences friend
   colliders after disabling movement.
 - Game 1.1.152 ships only `NetworkSystemPUN`; `NetworkSystemFusion` is gone.
+- Join-timing targets are looked up by name, never by enumerating `NetworkSystemPUN` methods: reading all 97
+  signatures loaded Photon types during plugin Awake and cost about 1.6 s of startup.
 
 ## Verifying game APIs
 

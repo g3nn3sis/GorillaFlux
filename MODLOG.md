@@ -1,5 +1,9 @@
 # GorillaFlux mod log
 
+## 2026-11-28: join-timing target lookup by name
+
+Measured: the 2026-11-28 12:39 Player.log (installed 0.7.0, no headset, RTX 4060 Ti) shows `Applied NetworkJoinTimingPatch to 1 method(s) in 1585.5ms` out of `Loaded in 1779.2ms`. The patch enumerated all 97 declared `NetworkSystemPUN` methods and read each return type to find one target. Inferred: resolving those signatures loads Photon types on the main thread during plugin Awake. Targets are now looked up by name with `AccessTools.DeclaredMethod`; `Connect` and `MakeOrJoinRoom` were dropped from the detailed stage list because 1.1.152 no longer has them. A new log line, `Resolved N network join target(s) in Xms.`, separates type resolution from patching. Eight API checks assert each target name has exactly one overload returning a Task (37 checks total). The runtime saving is unverified until a launch.
+
 ## 2026-11-28: feature-module rewrite, game 1.1.152, version 0.8.0
 
 Steam updated the game to 1.1.152 (build 23404, build date 2026-11-26, Unity 6000.2.9f1). The 0.7.0 sources built unchanged, but the installed-API check failed: `LckWallCameraSpawner.CreatePrewarmCamera` no longer calls `Camera.stereoTargetEye`; it now sets `UniversalAdditionalCameraData.allowXRRendering = false` instead. The game fixed the warning itself, so the LCK prewarm-camera fix was deleted (its transpiler would have thrown and logged an error on every launch). The `Game Fixes.GuardLckPrewarmCamera` key is now unused. `NetworkSystemFusion` no longer exists; join timing targets `NetworkSystemPUN` only.
