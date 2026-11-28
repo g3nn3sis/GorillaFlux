@@ -1,5 +1,23 @@
 # GorillaFlux mod log
 
+## 2026-11-28: BepInEx loader cost measured; staying on BepInEx
+
+Measured by swapping Doorstop's `target_assembly` for a scratchpad stub whose entry point does nothing, against
+BepInEx with an empty plugins folder and BepInEx with all mods (GorillaFlux, Zetori, UnityExplorer). Two launches
+each, timed from process start by an external Player.log watcher; the game folder was restored afterwards. SteamVR
+was open with the headset disconnected, so every run includes the same ~11.7 s XR block.
+
+| Player.log marker (ms from process start) | Stub | BepInEx, no plugins | All mods |
+| --- | --- | --- | --- |
+| `Initialize engine version` | 83–110 | ~985 | ~1002 |
+| First `GTAppState:` line | 1346–1364 | 2174–2200 | 4021–4094 |
+| `PlayerZoneChange` (just before first frame) | 17384–17407 | 17985–18006 | 20229–20435 |
+
+- BepInEx's preloader delays engine start by about 0.9 s; by the first frame it costs 0.6–0.85 s. The other mods
+  add about 2.3 s on top. `BepInEx.cfg` is already lean (console off), so there is no configuration win.
+- Decision (user): keep BepInEx. A standalone Doorstop entry for GorillaFlux would recover at most about 0.5 s and
+  only if Zetori and UnityExplorer were dropped, and it would need its own config and logging.
+
 ## 2026-11-28: init-method profile, GPU Monke Blocks array, desktop-only start
 
 Measured with a throwaway profiler probe (scratchpad only, removed after use) that timed all 1,783 declared
