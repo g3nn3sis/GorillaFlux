@@ -1,0 +1,597 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\directory.build.props||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\directory.build.props||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\gorillafluxplugin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\gorillafluxplugin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\diagnostics\\startuptrace.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\diagnostics\\startuptrace.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\diagnostics\\kidplayerdataconstructortimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\diagnostics\\kidplayerdataconstructortimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\diagnostics\\kidplayerdatatasktimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\diagnostics\\kidplayerdatatasktimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\diagnostics\\kidsessiontimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\diagnostics\\kidsessiontimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\diagnostics\\mainthreadworktimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\diagnostics\\mainthreadworktimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\diagnostics\\modiostartuptimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\diagnostics\\modiostartuptimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\loading\\asyncloadtracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\loading\\asyncloadtracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\performance\\globalvisualquality.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\performance\\globalvisualquality.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\performance\\incrementalgcbudget.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\performance\\incrementalgcbudget.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\performance\\hardwareprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\performance\\hardwareprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\performance\\cosmeticparticlepatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\performance\\cosmeticparticlepatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\performance\\frameperformancemonitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\performance\\frameperformancemonitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\performance\\ownedsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\performance\\ownedsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\performance\\universalpipelinequality.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\performance\\universalpipelinequality.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\performance\\xrtelemetry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\performance\\xrtelemetry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\configuration\\fluxsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\configuration\\fluxsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\core\\pluginruntime.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\core\\pluginruntime.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\core\\pluginloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\core\\pluginloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\storage\\modiofreespacepatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\storage\\modiofreespacepatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\gameplay\\teleportstationreferencepatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\gameplay\\teleportstationreferencepatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\gameplay\\lckwallcamerapatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\gameplay\\lckwallcamerapatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\core\\harmonypatcher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\core\\harmonypatcher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\loading\\addressablesceneloadpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\loading\\addressablesceneloadpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\loading\\prophuntfallbackprefetch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\loading\\prophuntfallbackprefetch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\loading\\prophuntprefetchfinishpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\loading\\prophuntprefetchfinishpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\loading\\prophuntprefetchstartpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\loading\\prophuntprefetchstartpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\loading\\unityasyncloadpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\loading\\unityasyncloadpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\networking\\networkjoinmonitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\networking\\networkjoinmonitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\networking\\networkjointimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\networking\\networkjointimingpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\performance\\adaptivevisualquality.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\performance\\adaptivevisualquality.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\ModioFreeSpacePatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GorillaFlux\\ModioFreeSpacePatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|c:\\users\\genne\\source\\repos\\gorillaflux\\gorillaflux\\directory.build.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{24A58631-5351-71DC-AF8C-5839C8377AD9}|GorillaFlux\\GorillaFlux.csproj|solutionrelative:gorillaflux\\directory.build.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\MainThreadWorkTimingPatches.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GorillaFlux\\MainThreadWorkTimingPatches.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\KIdSessionTimingPatches.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GorillaFlux\\KIdSessionTimingPatches.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CosmeticParticlePatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\CosmeticParticlePatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Performance\\CosmeticParticlePatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\CosmeticParticlePatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Performance\\CosmeticParticlePatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T18:37:09.667Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HardwareProfile.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\HardwareProfile.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Performance\\HardwareProfile.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\HardwareProfile.cs",
+              "RelativeToolTip": "GorillaFlux\\Performance\\HardwareProfile.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T18:37:08.1Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "OwnedSetting.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\OwnedSetting.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Performance\\OwnedSetting.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\OwnedSetting.cs",
+              "RelativeToolTip": "GorillaFlux\\Performance\\OwnedSetting.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T18:37:07.661Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "UniversalPipelineQuality.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\UniversalPipelineQuality.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Performance\\UniversalPipelineQuality.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\UniversalPipelineQuality.cs",
+              "RelativeToolTip": "GorillaFlux\\Performance\\UniversalPipelineQuality.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T18:37:07.21Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "KidSessionTimingPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\KidSessionTimingPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Diagnostics\\KidSessionTimingPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\KidSessionTimingPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Diagnostics\\KidSessionTimingPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:04:00.119Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "KidPlayerDataTaskTimingPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\KidPlayerDataTaskTimingPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Diagnostics\\KidPlayerDataTaskTimingPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\KidPlayerDataTaskTimingPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Diagnostics\\KidPlayerDataTaskTimingPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:14.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "KidPlayerDataConstructorTimingPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\KidPlayerDataConstructorTimingPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Diagnostics\\KidPlayerDataConstructorTimingPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\KidPlayerDataConstructorTimingPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Diagnostics\\KidPlayerDataConstructorTimingPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:13.073Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "StartupTrace.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\StartupTrace.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Diagnostics\\StartupTrace.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\StartupTrace.cs",
+              "RelativeToolTip": "GorillaFlux\\Diagnostics\\StartupTrace.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAAAHMAAAB1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:07:40.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GorillaFluxPlugin.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\GorillaFluxPlugin.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\GorillaFluxPlugin.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\GorillaFluxPlugin.cs",
+              "RelativeToolTip": "GorillaFlux\\GorillaFluxPlugin.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-05T21:07:17.211Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Directory.Build.props",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Directory.Build.props",
+              "RelativeDocumentMoniker": "GorillaFlux\\Directory.Build.props",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Directory.Build.props",
+              "RelativeToolTip": "GorillaFlux\\Directory.Build.props",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-10-05T21:12:44.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "GlobalVisualQuality.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\GlobalVisualQuality.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Performance\\GlobalVisualQuality.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\GlobalVisualQuality.cs",
+              "RelativeToolTip": "GorillaFlux\\Performance\\GlobalVisualQuality.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T18:37:54.568Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ModioStartupTimingPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\ModioStartupTimingPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Diagnostics\\ModioStartupTimingPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\ModioStartupTimingPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Diagnostics\\ModioStartupTimingPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T18:43:33.488Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MainThreadWorkTimingPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\MainThreadWorkTimingPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Diagnostics\\MainThreadWorkTimingPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Diagnostics\\MainThreadWorkTimingPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Diagnostics\\MainThreadWorkTimingPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T18:43:34.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "PluginRuntime.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Core\\PluginRuntime.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Core\\PluginRuntime.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Core\\PluginRuntime.cs",
+              "RelativeToolTip": "GorillaFlux\\Core\\PluginRuntime.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:01:41.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ModioFreeSpacePatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Storage\\ModioFreeSpacePatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Storage\\ModioFreeSpacePatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Storage\\ModioFreeSpacePatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Storage\\ModioFreeSpacePatch.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAwwDQAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:47.115Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "PluginLoader.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Core\\PluginLoader.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Core\\PluginLoader.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Core\\PluginLoader.cs",
+              "RelativeToolTip": "GorillaFlux\\Core\\PluginLoader.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:01:38.335Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AsyncLoadTracker.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\AsyncLoadTracker.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Loading\\AsyncLoadTracker.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\AsyncLoadTracker.cs",
+              "RelativeToolTip": "GorillaFlux\\Loading\\AsyncLoadTracker.cs",
+              "ViewState": "AgIAAKkAAAAAAAAAAAAuwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:30.734Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IncrementalGcBudget.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\IncrementalGcBudget.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Performance\\IncrementalGcBudget.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\IncrementalGcBudget.cs",
+              "RelativeToolTip": "GorillaFlux\\Performance\\IncrementalGcBudget.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:42.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "FramePerformanceMonitor.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\FramePerformanceMonitor.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Performance\\FramePerformanceMonitor.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\FramePerformanceMonitor.cs",
+              "RelativeToolTip": "GorillaFlux\\Performance\\FramePerformanceMonitor.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:41.665Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "TeleportStationReferencePatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Gameplay\\TeleportStationReferencePatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Gameplay\\TeleportStationReferencePatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Gameplay\\TeleportStationReferencePatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Gameplay\\TeleportStationReferencePatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T21:14:29.51Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "HarmonyPatcher.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Core\\HarmonyPatcher.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Core\\HarmonyPatcher.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Core\\HarmonyPatcher.cs",
+              "RelativeToolTip": "GorillaFlux\\Core\\HarmonyPatcher.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:01:40.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "FluxSettings.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Configuration\\FluxSettings.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Configuration\\FluxSettings.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Configuration\\FluxSettings.cs",
+              "RelativeToolTip": "GorillaFlux\\Configuration\\FluxSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:09.56Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "XrTelemetry.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\XrTelemetry.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Performance\\XrTelemetry.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\XrTelemetry.cs",
+              "RelativeToolTip": "GorillaFlux\\Performance\\XrTelemetry.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:44.59Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "AddressableSceneLoadPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\AddressableSceneLoadPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Loading\\AddressableSceneLoadPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\AddressableSceneLoadPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Loading\\AddressableSceneLoadPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:29.925Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "LckWallCameraPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Gameplay\\LckWallCameraPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Gameplay\\LckWallCameraPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Gameplay\\LckWallCameraPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Gameplay\\LckWallCameraPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T21:14:26.298Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "PropHuntFallbackPrefetch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\PropHuntFallbackPrefetch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Loading\\PropHuntFallbackPrefetch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\PropHuntFallbackPrefetch.cs",
+              "RelativeToolTip": "GorillaFlux\\Loading\\PropHuntFallbackPrefetch.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAUwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:31.23Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "PropHuntPrefetchFinishPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\PropHuntPrefetchFinishPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Loading\\PropHuntPrefetchFinishPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\PropHuntPrefetchFinishPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Loading\\PropHuntPrefetchFinishPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:34.255Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "PropHuntPrefetchStartPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\PropHuntPrefetchStartPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Loading\\PropHuntPrefetchStartPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\PropHuntPrefetchStartPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Loading\\PropHuntPrefetchStartPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:34.959Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "UnityAsyncLoadPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\UnityAsyncLoadPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Loading\\UnityAsyncLoadPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Loading\\UnityAsyncLoadPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Loading\\UnityAsyncLoadPatch.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:35.397Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "NetworkJoinMonitor.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Networking\\NetworkJoinMonitor.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Networking\\NetworkJoinMonitor.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Networking\\NetworkJoinMonitor.cs",
+              "RelativeToolTip": "GorillaFlux\\Networking\\NetworkJoinMonitor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:36.946Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "NetworkJoinTimingPatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Networking\\NetworkJoinTimingPatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Networking\\NetworkJoinTimingPatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Networking\\NetworkJoinTimingPatch.cs",
+              "RelativeToolTip": "GorillaFlux\\Networking\\NetworkJoinTimingPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:37.863Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "AdaptiveVisualQuality.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\AdaptiveVisualQuality.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\Performance\\AdaptiveVisualQuality.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Performance\\AdaptiveVisualQuality.cs",
+              "RelativeToolTip": "GorillaFlux\\Performance\\AdaptiveVisualQuality.cs",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAiwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T17:02:40.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "ModioFreeSpacePatch.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\ModioFreeSpacePatch.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\ModioFreeSpacePatch.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\ModioFreeSpacePatch.cs",
+              "RelativeToolTip": "GorillaFlux\\ModioFreeSpacePatch.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-05T22:13:00.057Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "MainThreadWorkTimingPatches.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\MainThreadWorkTimingPatches.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\MainThreadWorkTimingPatches.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\MainThreadWorkTimingPatches.cs",
+              "RelativeToolTip": "GorillaFlux\\MainThreadWorkTimingPatches.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-05T22:12:59.049Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "KIdSessionTimingPatches.cs",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\KIdSessionTimingPatches.cs",
+              "RelativeDocumentMoniker": "GorillaFlux\\KIdSessionTimingPatches.cs",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\KIdSessionTimingPatches.cs",
+              "RelativeToolTip": "GorillaFlux\\KIdSessionTimingPatches.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-05T21:23:09.509Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Directory.Build.targets",
+              "DocumentMoniker": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Directory.Build.targets",
+              "RelativeDocumentMoniker": "GorillaFlux\\Directory.Build.targets",
+              "ToolTip": "C:\\Users\\genne\\source\\repos\\GorillaFlux\\GorillaFlux\\Directory.Build.targets",
+              "RelativeToolTip": "GorillaFlux\\Directory.Build.targets",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-10-05T21:12:44.338Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

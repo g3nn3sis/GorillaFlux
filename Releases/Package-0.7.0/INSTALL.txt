@@ -1,0 +1,11 @@
+GorillaFlux 0.7.0
+
+Close Gorilla Tag. Extract the BepInEx folder into the existing Gorilla Tag installation, replacing BepInEx/plugins/GorillaFlux/GorillaFlux.dll. BepInEx 5 must already be installed. Keep only one active GorillaFlux DLL.
+
+Built for Gorilla Tag 1.1.148. Rendering settings default to Automatic. GTX 1050 and GTX 1050 Ti select Low automatically; no headset or SteamVR setting change is required.
+
+New in 0.7.0: on Low and Minimum hardware with a headset running, the desktop-window shoulder camera renders without MSAA, HDR, shadows, or post-processing. The headset view is unchanged. Realtime reflection probe updates are also turned off. Set Rendering.ReduceDesktopViewOnLowHardware=false in BepInEx/config/com.gorillaflux.performance.cfg if you stream the desktop window and want its full quality.
+
+Check BepInEx/LogOutput.log for Rendering profile, Camera census, Resolution control, and Post-auth performance entries. Actual FPS depends on the PC, headset, scene, runtime, and other mods; this release has not been measured with a headset.
+
+This archive contains only GorillaFlux code and documentation. It includes no game assemblies or assets.

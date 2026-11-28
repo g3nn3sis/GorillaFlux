@@ -1,0 +1,14 @@
+C:\Users\genne\source\repos\GorillaFlux\Checks\bin\Release\net10.0\GorillaFlux.Checks.exe
+C:\Users\genne\source\repos\GorillaFlux\Checks\bin\Release\net10.0\GorillaFlux.Checks.deps.json
+C:\Users\genne\source\repos\GorillaFlux\Checks\bin\Release\net10.0\GorillaFlux.Checks.runtimeconfig.json
+C:\Users\genne\source\repos\GorillaFlux\Checks\bin\Release\net10.0\GorillaFlux.Checks.dll
+C:\Users\genne\source\repos\GorillaFlux\Checks\bin\Release\net10.0\GorillaFlux.Checks.pdb
+C:\Users\genne\source\repos\GorillaFlux\Checks\obj\Release\net10.0\GorillaFlux.Checks.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\genne\source\repos\GorillaFlux\Checks\obj\Release\net10.0\GorillaFlux.Checks.AssemblyInfoInputs.cache
+C:\Users\genne\source\repos\GorillaFlux\Checks\obj\Release\net10.0\GorillaFlux.Checks.AssemblyInfo.cs
+C:\Users\genne\source\repos\GorillaFlux\Checks\obj\Release\net10.0\GorillaFlux.Checks.csproj.CoreCompileInputs.cache
+C:\Users\genne\source\repos\GorillaFlux\Checks\obj\Release\net10.0\GorillaFlux.Checks.dll
+C:\Users\genne\source\repos\GorillaFlux\Checks\obj\Release\net10.0\refint\GorillaFlux.Checks.dll
+C:\Users\genne\source\repos\GorillaFlux\Checks\obj\Release\net10.0\GorillaFlux.Checks.pdb
+C:\Users\genne\source\repos\GorillaFlux\Checks\obj\Release\net10.0\GorillaFlux.Checks.genruntimeconfig.cache
+C:\Users\genne\source\repos\GorillaFlux\Checks\obj\Release\net10.0\ref\GorillaFlux.Checks.dll

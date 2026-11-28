@@ -1,0 +1,11 @@
+GorillaFlux 0.6.0
+
+Close Gorilla Tag. Extract the BepInEx folder into the existing Gorilla Tag installation, replacing BepInEx/plugins/GorillaFlux/GorillaFlux.dll. BepInEx 5 must already be installed. Keep only one active GorillaFlux DLL.
+
+The new rendering settings default to Automatic. GTX 1050 and GTX 1050 Ti select Low automatically; no headset or SteamVR setting change is required. Existing config files receive the new defaults when the plugin loads.
+
+Low starts at a URP render scale cap of 0.70, reduced MSAA, no real-time shadows, lower LOD, smaller mipmapped textures, and hidden cosmetic particles. It can make further bounded resolution adjustments. These choices trade visual clarity for rendering throughput.
+
+Check BepInEx/LogOutput.log for Rendering profile, URP asset, Resolution control, and Post-auth performance entries. Actual FPS depends on the PC, headset, scene, runtime, and other mods. GTX 1050 performance has not been measured by this release's controller/API checks.
+
+This archive contains only GorillaFlux code and documentation. It includes no game assemblies or assets.

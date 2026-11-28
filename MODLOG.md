@@ -1,0 +1,59 @@
+# GorillaFlux mod log
+
+## 2026-10-17: game 1.1.148, desktop view and Low-profile additions, version 0.7.0
+
+Steam updated the game to 1.1.148, build 23404, build date 2026-10-16, still on Unity 6000.2.9f1. BepInEx was reinstalled as 5.4.23.5. GorillaFlux was not present in `BepInEx/plugins`; only `GenneCaster.dll` was installed, and no GorillaFlux config file existed. The reinstalled BepInEx files carry Zone.Identifier streams, so Windows PowerShell 5.1 `Add-Type` refused `Mono.Cecil.dll`. The check script now loads it from bytes. The game folder was not modified to work around this.
+
+The 0.6.0 sources built unchanged against 1.1.148, and all 20 earlier API/IL checks passed. Today's Player.log reports `VRInitError_Init_HmdNotFound`, so there is no headset frame data from this machine (GTX 1080, 8GB, 20 threads).
+
+Decompiling 1.1.148 (`ilspycmd` 11.1, output kept in the session scratchpad, not the repo) found:
+- `GorillaTagger.Awake` calls `thirdPersonCamera.SetActive(Application.platform != RuntimePlatform.Android)`, so PC renders a Cinemachine shoulder camera to the desktop every frame.
+- `MonitorOutputController` (LCK), `PrivateUIRoom` and `GorillaPropHuntGameManager` take over that camera's culling mask, FOV and transform. The KID UI scroll controls use it for screen-point math.
+- `LckWallCameraSpawner` destroys its 32x32 prewarm camera after one second.
+- `SlowCameraUpdate` (which logs on each 30Hz render) has no code references; whether a scene uses it is unknown, and the census will show it.
+- `GorillaTagger.LateUpdate` ties `Time.fixedDeltaTime`, `slideControl` and `velocityHistorySize` to the headset refresh rate. `SetForcedRefreshRate` is Android-only. These are movement tuning and are not touched.
+- A scan of Update/LateUpdate/FixedUpdate bodies for object searches, LINQ and per-frame logging found only one-time initialization or conditional debug logging. There is no obvious recurring CPU fix.
+
+Version 0.7.0:
+- On Low/Minimum hardware, while XR is running, the desktop shoulder camera loses MSAA, HDR, shadows, post-processing and post-AA. All five are reversible and restore an external owner's value.
+- Low/Minimum turn off realtime reflection probe updates.
+- Minimum caps skin weights at two bones.
+- A camera census log records each change in camera count.
+
+Six new API/IL checks cover the shoulder camera field and activation, `GorillaTagger.hasInstance`, and the URP per-camera setters (26 total). The Release build with warnings as errors passed; the 45 controller/ownership checks passed. No game launch or headset run was performed. The desktop camera's actual GPU share is unmeasured until a headset run produces census and performance lines. The 0.6.0 DLL is kept as `Backups/GorillaFlux-0.6.0.dll`. Built and packaged 0.7.0 DLL SHA-256 is `7B9E20852B66432A5AE96F1D8CC3680147661296B9C9BD2E9554C1543D7B4B7A`, in `Releases/GorillaFlux-0.7.0.zip`. With the user's approval it was installed to `BepInEx/plugins/GorillaFlux/GorillaFlux.dll` while the game was closed; the installed hash matches. Rollback: delete that folder, or replace the DLL with `Backups/GorillaFlux-0.6.0.dll`.
+
+## 2026-10-12: automatic low-hardware rendering, version 0.6.0
+
+The user reports roughly 40fps on a friend's PC and requests automatic operation with default headset settings. The friend's CPU, headset, transport, and actual render resolution are unknown. The installed Steam game assembly was updated on 2026-10-08; the latest local Player log identifies version 1.1.147, build 23404, build date 2026-10-07, using Unity 6000.2.9f1. These local logs are not measurements of the friend's machine.
+
+The previous mod only adjusted legacy LOD/shadow settings when XR GPU timing was available. The current local log repeatedly reports unavailable GPU timing. Installed URP code shows that `UniversalRenderPipeline.InitializeStackedCameraData` calls `XRSystem.SetRenderScale`; the latter sets `XRDisplaySubsystem.scaleOfAllRenderTargets`. The new profile targets the URP asset directly using public render-scale, MSAA, shadow-distance, shadow-cascade, shadow-resolution, and additional-light APIs. It preserves HDR, depth/opaque textures, renderer features, and camera visibility geometry. `GorillaTagger.ShowCosmeticParticles` modifies the main and mirror camera masks for `UnityLayer.GorillaCosmeticParticle`; the patch uses that existing path.
+
+Automatic selection gives GTX 1050/1050 Ti the Low profile: resolution cap 0.70, 2x MSAA cap, no real-time shadows by default, 60% baseline LOD bias, half-size mipmapped textures, no anisotropic filtering, a two-additional-light cap, and hidden cosmetic particles. Minimum uses a 0.60 resolution cap, 1x MSAA, and 45% LOD bias. Existing lower rendering limits are preserved. Low hardware map loading uses BelowNormal integration priority to reduce frame spikes.
+
+The resolution controller prefers valid GPU timing, adds Unity frame timing where supported, and uses a bounded two-step wall-frame trial otherwise. It excludes loading/pause/startup, rejects hitches, spaces changes at least five seconds apart, restores ineffective trials, and stops repeated CPU-bound trials. Reversible settings retain their original values and respect external owners. Isolated controller, hardware-selection, and ownership checks pass; no GTX 1050/headset runtime result is claimed.
+
+Verification: Release build with warnings treated as errors passed; 45 controller/hardware/ownership checks and 20 installed-assembly API/IL checks passed. The DLL is installed and packaged at `Releases/GorillaFlux-0.6.0.zip`; built, installed, and packaged DLL SHA-256 is `01883D855DB1880241AB7282CEBB7BCA2511BB26ABE1BA49C67D628B5B578529`. The package contains only the plugin DLL, README, and install instructions. Rollback files are `Backups/GorillaFlux-0.5.1.dll` and `Backups/com.gorillaflux.performance-before-0.6.0.cfg`. The game was not running during installation. No automated game or room launch was performed, and target-hardware frame rate remains unverified.
+
+## 2026-10-06: teleport-station scene reference repair
+
+The earlier user log contained `Unable to resolve source friend collider: XSceneRef!`. In installed build 1.1.147, `TeleportStation.Start` calls `XSceneRef.TryResolve` once for the source and destination friend colliders and destination join trigger. `Attempt1PTeleport` later passes the stored results into `TeleportStationManager.FPTPort`, whose online path dereferences the colliders after setting `GTPlayer.disableMovement`. Version 0.5.1 retries missing references on teleport attempts and refuses to start an online first-person teleport while any required reference is still missing.
+
+The log also contained Unity's Scriptable Render Pipeline warning for `Camera.stereoTargetEye`. The installed `LckWallCameraSpawner.CreatePrewarmCamera` makes that exact setter call on its prewarm camera. The patch calls the setter only when the built-in renderer is configured. No game binary or network packet is modified. These fixes are source-verified and build-verified; headset reproduction is still needed to confirm behavior.
+
+## 2026-10-06: startup overhead and local frame-work pass
+
+The latest local log for version 0.4.0 showed 13 join timing patches taking 265.9 ms to apply and two K-ID timing patches taking 78.5 ms. Version 0.5.0 installs only two top-level join timers by default and makes the remaining join and K-ID timers opt-in. The resulting startup improvement is not yet measured in a normal Steam and headset launch.
+
+The mod's async load tracker now scans only active operations and tasks. Its periodic frame report uses a half-millisecond histogram instead of sorting up to 8192 samples on the main thread. Adaptive quality takes its baseline when first reducing quality, so game settings changed since plugin startup remain the reference.
+
+Installed game assembly inspection found that computer button presses trigger an immediate screen update; map zones already load and unload scenes and set camera far clip; Photon and Fusion reuse player objects; and the main locomotion updates show no obvious recurring heap allocation. No network message, friend, movement, visibility, or anti-cheat method was changed. The latest local run had no headset and failed Steamworks initialization, so multiplayer and VR effects remain unverified.
+
+## 2026-10-06: launch, map, cosmetic, and join pass
+
+The installed game is Gorilla Tag 1.1.147 build 23404 on Unity 6000.2.9f1, using BepInEx 5.4.23.4. The route is a managed BepInEx plugin with Harmony patches. The existing plugin's startup and Prop Hunt prefetch code is retained.
+
+The latest local BepInEx log showed `UnityAsyncLoadPatch` applied to 7 methods, `AddressableSceneLoadPatch` to 8, `NetworkJoinTimingPatch` to 2, and the Prop Hunt prefetch completed in 2191 ms. It showed a 6181 ms main frame gap and a later 2107 ms gap. The matching Player log reported `VRInitError_Init_HmdNotFound` and failed Steamworks initialization, so that run cannot establish normal headset or online join performance. The user reports a white window for about two seconds immediately after the window opens.
+
+Source inspection of the installed `Assembly-CSharp.dll` found map loads in `ZoneManagement.SetZones` and `GTScene.LoadAsync`, which call `SceneManager.LoadSceneAsync`. `NetworkSystemPUN.AwaitSceneReady` waits for scene loading progress. `CosmeticsV2Spawner_Dirty._ProcessLoadOpInfo` already uses `AssetReference.InstantiateAsync`. `AllCosmeticsArraySO.SearchForCosmeticSO` scans `sturdyAssetRefs` linearly on each call. Photon and Fusion join paths already use tasks and await network state; their timeouts and authentication paths remain untouched.
+
+Version 0.4.0 gives scene loads a separate configurable integration budget and queue priority, preserves higher game priorities, caches successful cosmetic catalog lookups, and records join substage durations. The white window remains unverified because the latest log does not establish when the Unity window first opened relative to plugin initialization. The next normal Steam launch should compare process uptime, first frame gap, map load duration, and room join stage timings.
