@@ -76,7 +76,7 @@ GameFixes → Teleport station fix · Diagnostics → Startup trace, Detailed st
 9. **Pure files** are the ones linked by `tests/GorillaFlux.Checks/GorillaFlux.Checks.csproj`; they compile on
    desktop .NET, so they must not reference Unity, BepInEx, Harmony, or game types. Put decision logic there so
    it can be tested. Currently: `Core/Numbers.cs`, `Core/OwnedSetting.cs`, `Features/Rendering/HardwareProfile.cs`,
-   `Features/Rendering/AdaptiveResolutionController.cs`.
+   `Features/Rendering/AdaptiveResolutionController.cs`, `Features/Rendering/ProfileStepDown.cs`.
 
 ## Design notes
 
@@ -101,6 +101,13 @@ These are the non-obvious reasons behind the code. They live here, not in commen
 - The resolution controller ignores samples over 100 ms or over 0.1 s apart (hitches say nothing about steady
   cost). Without GPU timing it allows a second trial step because compositors snap frame time to fractions of the
   refresh rate.
+- Profile step-down only runs while a headset display runs with a known refresh rate: desktop frame intervals
+  are snapped by monitor vsync and the 90 Hz fallback budget would demote healthy desktop players. It counts
+  "resolution exhausted" as either the scale floor or the controller's frame-time-unresponsive verdict, because
+  Low/Minimum also cut draw calls (LOD bias, lights, shadows) and help CPU-bound frames. It never steps back up,
+  to avoid oscillating between profiles.
+- `AccessTools.TypeByName` scans every loaded assembly when the type is not in the first one it tries; use an
+  assembly-qualified `Type.GetType` on startup paths (it cost 213–238 ms for the mod.io storage type).
 - Hardware matching requires the model number to end where the name ends, so `RX 550` does not match `RX 5500`.
   A reported VRAM of 0 means "unknown", not "weak".
 - Frame percentiles use a fixed 0.5 ms histogram to avoid sorting thousands of samples on the main thread.

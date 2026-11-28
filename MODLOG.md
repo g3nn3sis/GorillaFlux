@@ -1,5 +1,43 @@
 # GorillaFlux mod log
 
+## 2026-11-28: launch measurements, SteamVR pre-init, measured profile step-down
+
+Measured on this PC (RTX 4060 Ti, no headset connected, Meta OVRServer running, ReShade 6.8 with four add-ons,
+Zetori 2.0.5 and UnityExplorer 4.9.0 also loaded). Wall-clock times come from ReShade.log timestamps, which start
+when the process loads `dxgi.dll`; process-relative times come from the startup trace.
+
+| Launch | Plugin reached | GorillaFlux load | First frame after plugin | First frame after launch |
+| --- | --- | --- | --- | --- |
+| 0.7.0 (12:39) | +9274 ms | 1779 ms | 8516 ms | ~17.8 s |
+| join targets by name (12:49) | +8441 ms | 306 ms | 6917 ms | ~15.4 s |
+| + no XR pre-init (12:51) | +2531 ms | 283 ms | 7508 ms | ~10.0 s |
+| + mod.io by assembly name, prefetch off (12:53) | +2598 ms | 62 ms | 6654 ms | ~9.3 s |
+
+- The join-timing change removed the cost rather than moving it: the first-frame gap shrank by 1.6 s.
+- `ModioFreeSpacePatch` then took 213–238 ms in `AccessTools.TypeByName`; an assembly-qualified `Type.GetType`
+  brought it to 7.9 ms.
+- ReShade.log shows `VR_InitInternal2` at 12:39:06.314 and the next event, `D3D11CreateDevice`, at 12:39:12.674
+  (6.36 s); at 12:49 the same span was 5.80 s. Player.log reports OpenVR error 215 (wireless HMD not connected).
+  This is Unity's XR pre-initialisation from `boot.config` (`xrsdk-pre-init-library=XRSDKOpenVR`). With a
+  Doorstop `boot_config_override` pointing at a copy without that line, both later `VR_Init` calls returned in
+  under 0.1 s and the plugin was reached 5.9 s sooner. The game's `boot.config` was not modified. Applied on this
+  PC: override at `BepInEx/config/boot.no-xr-preinit.config`; the original `doorstop_config.ini` is kept in
+  `BepInEx/GorillaFlux-backup/`. Unverified: a headset session with this override, and multi-GPU PCs, where
+  pre-initialisation selects the headset's adapter.
+- The 1.9 s frame gap right after the first frame persists with `PrefetchPropHuntFallback = false`, so it is the
+  game's (or another mod's) work, not the prefetch; the setting was restored to true.
+- Remaining time before the first frame is the first scene: `level0` and `sharedassets0` hold about 1 GB of
+  serialized data and textures, loaded by the engine before any plugin code can schedule it. Login (Mothership,
+  PlayFab, K-ID, Photon) then takes about 14 s of network round trips, which the hard boundaries leave alone.
+
+Rendering: hardware profiles were chosen only from a GPU name list and reported VRAM, so an unrecognised weak GPU
+stayed on Standard. New `Rendering.AutomaticProfileStepDown` (default true) steps the Automatic profile down a level
+when, with a headset display running at a known refresh rate, resolution control is at its floor or found frame
+time unresponsive, and more than half of the frames over ten seconds exceed 1.1x the budget. Steps are at least
+20 s apart and never reverse within a session. Decision logic is the pure `ProfileStepDown` with 11 new checks
+(58 total); writing the first version of those checks found a bug where a step was reported without a change.
+Unverified: any headset run; no FPS gain is claimed.
+
 ## 2026-11-28: join-timing target lookup by name
 
 Measured: the 2026-11-28 12:39 Player.log (installed 0.7.0, no headset, RTX 4060 Ti) shows `Applied NetworkJoinTimingPatch to 1 method(s) in 1585.5ms` out of `Loaded in 1779.2ms`. The patch enumerated all 97 declared `NetworkSystemPUN` methods and read each return type to find one target. Inferred: resolving those signatures loads Photon types on the main thread during plugin Awake. Targets are now looked up by name with `AccessTools.DeclaredMethod`; `Connect` and `MakeOrJoinRoom` were dropped from the detailed stage list because 1.1.152 no longer has them. A new log line, `Resolved N network join target(s) in Xms.`, separates type resolution from patching. Eight API checks assert each target name has exactly one overload returning a Task (37 checks total). The runtime saving is unverified until a launch.

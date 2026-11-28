@@ -32,6 +32,12 @@ names below are `Section.Key`.
 GPUs and Intel HD/UHD graphics select `Minimum`; an unknown GPU reporting 3 GB VRAM or less selects `Low`.
 Everything else is `Standard`. No SteamVR or headset settings need changing.
 
+Because a name list cannot cover every GPU, `Rendering.AutomaticProfileStepDown` (default on) measures instead:
+while a headset is running with a known refresh rate, if resolution control has no room left and more than half
+of the frames over ten seconds miss the refresh budget, the profile steps down one level (Standard to Low, Low
+to Minimum, at least 20 s apart). It never steps back up during a session, and it does nothing when
+`Rendering.HardwareProfile` is set explicitly.
+
 | Setting | Standard | Low | Minimum |
 | --- | --- | --- | --- |
 | URP render scale cap | Existing value | 0.70 | 0.60 |
@@ -68,6 +74,21 @@ The first command builds without touching the game. Dropping `-p:CI=TRUE` also c
 `BepInEx/plugins/GorillaFlux/GorillaFlux.dll` (game path in `src/GorillaFlux/Directory.Build.props`). The checks
 cover pure controller/profile/ownership logic and the installed game's API shape; they execute no game code.
 Remove the plugin DLL to uninstall.
+
+### Faster launch without SteamVR pre-initialisation (optional)
+
+The game's `Gorilla Tag_Data/boot.config` contains `xrsdk-pre-init-library=XRSDKOpenVR`, which makes Unity call
+SteamVR's `VR_Init` before it creates the graphics device. On a PC whose SteamVR headset is not connected, that
+call blocked for 5.8–6.4 s per launch. BepInEx's Doorstop can point Unity at a copy of `boot.config` without
+that line, leaving the game's file untouched:
+
+1. Copy `Gorilla Tag_Data/boot.config` to `BepInEx/config/boot.no-xr-preinit.config` and delete the
+   `xrsdk-pre-init-library=` line from the copy.
+2. In `doorstop_config.ini`, set `boot_config_override = BepInEx\config\boot.no-xr-preinit.config`.
+
+The XR loader still starts SteamVR during startup. Pre-initialisation is how Unity picks the GPU the headset is
+attached to, so on a PC with more than one GPU (for example a laptop) leave it in place. To undo, clear
+`boot_config_override`. Re-copy after a game update, since `boot.config` changes with each build.
 
 Packaged builds are in `Releases/`. Engineering history, evidence and open questions are in `MODLOG.md`.
 Contributors and coding agents: read `AGENTS.md` first.
